@@ -24,3 +24,57 @@ model user {
   updatedAt DateTime @updatedAt
 }
 
+
+model Lead {
+  id          String  @id @default(uuid())
+  name        String
+  linkedinUrl String  @unique
+  status      String  @default("Pending") // "Pending", "Connected", "Failed"
+  createdAt   DateTime @default(now())
+
+  LeadActions LeadAction[]
+}
+
+model LeadAction {
+  id          String   @id @default(uuid())
+  leadId      String   
+  actionType  String   // e.g., "send_invite", "message", "follow"
+  status      String   @default("pending") // "pending", "completed", "failed"
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  Lead        Lead     @relation(fields: [leadId], references: [id], onDelete: Cascade)
+}
+
+
+model Campaign {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  status      String   @default("pending") // pending, running, completed, failed
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  leads       CampaignLead[]
+  templates   CampaignTemplate[]
+}
+
+model CampaignLead {
+  id         String  @id @default(uuid())
+  campaignId String
+  leadId     String
+  status     String  @default("pending") // pending, contacted, responded, failed
+
+  campaign   Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  // lead       Lead     @relation(fields: [leadId], references: [id], onDelete: Cascade)
+}
+
+model CampaignTemplate {
+  id          String   @id @default(uuid())
+  campaignId  String
+  message     String
+  delayDays   Int      @default(3) 
+  order       Int      @default(1) 
+
+  campaign    Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+}
+
