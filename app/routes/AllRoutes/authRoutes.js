@@ -1,5 +1,5 @@
 import express from "express";
-import { googleAuth, googleCallback, login, signup } from "../controllers/authController.js"; 
+import { googleAuth, googleCallback, login, signup } from "../../controllers/authController.js"; 
 const router = express.Router();
 
 router.post("/signup", signup);
