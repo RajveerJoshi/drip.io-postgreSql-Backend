@@ -20,6 +20,9 @@ model user {
   email     String  @unique
   password  String?
   googleId  String? @unique
+  linkedInEmail     String? @unique
+  linkedInToken     String?
+  linkedInEncryptedPassword String?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }

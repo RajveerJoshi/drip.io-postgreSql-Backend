@@ -61,12 +61,9 @@ export const googleAuth = (req, res, next) => {
   export const googleCallback = async (req, res) => {
     passport.authenticate("google", async (err, user) => {
       if (err) return res.redirect("/login");
-  
       const { error } = googleAuthSchema.validate(user);
       if (error) return res.status(400).json({ error: error.details[0].message });
-  
       const token = jwt.sign({ id: user.id }, process.env.JWT_SECRET, { expiresIn: "1d" });
-  
       res.cookie("token", token, { httpOnly: true, secure: true, sameSite: "strict" });
       res.redirect("/dashboard");
     })(req, res);
